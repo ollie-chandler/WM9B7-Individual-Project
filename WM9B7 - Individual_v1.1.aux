@@ -19,8 +19,6 @@
 \abx@aux@segm{0}{0}{Strodthoff2021}
 \abx@aux@cite{0}{dataset}
 \abx@aux@segm{0}{0}{dataset}
-\abx@aux@cite{0}{dataset}
-\abx@aux@segm{0}{0}{dataset}
 \abx@aux@cite{0}{Singh2023}
 \abx@aux@segm{0}{0}{Singh2023}
 \abx@aux@cite{0}{Strodthoff2021}
@@ -34,7 +32,6 @@
 \abx@aux@page{6}{1}
 \abx@aux@page{7}{1}
 \abx@aux@page{8}{1}
-\abx@aux@page{9}{1}
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces PTB-XL super-diagnostic class distribution.}}{1}{table.caption.2}\protected@file@percent }
 \newlabel{tab:classes}{{1}{1}{PTB-XL super-diagnostic class distribution}{table.caption.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Example 12-lead ECG recording from the PTB-XL dataset.}}{1}{figure.caption.1}\protected@file@percent }
@@ -42,20 +39,65 @@
 \newlabel{fig:example_12_lead_ecg}{{1}{1}{Example 12-lead ECG recording from the PTB-XL dataset}{figure.caption.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Traditional Machine Learning versus Deep Learning}{1}{section.2}\protected@file@percent }
 \newlabel{sec:ml_vs_dl}{{2}{1}{Traditional Machine Learning versus Deep Learning}{section.2}{}}
+\abx@aux@page{9}{1}
 \abx@aux@page{10}{1}
-\abx@aux@page{11}{1}
-\abx@aux@cite{0}{Random_Forests}
-\abx@aux@segm{0}{0}{Random_Forests}
 \abx@aux@cite{0}{Thygesen2018MI}
 \abx@aux@segm{0}{0}{Thygesen2018MI}
 \abx@aux@cite{0}{Pewsner2007}
 \abx@aux@segm{0}{0}{Pewsner2007}
+\abx@aux@cite{0}{Hochreiter1997LSTM}
+\abx@aux@segm{0}{0}{Hochreiter1997LSTM}
+\abx@aux@cite{0}{Cho2014GRU}
+\abx@aux@segm{0}{0}{Cho2014GRU}
+\abx@aux@cite{0}{Luz2016}
+\abx@aux@segm{0}{0}{Luz2016}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Test set performance across all models. P = macro precision, R = macro recall. Best AUROC per model family shown in bold.}}{2}{table.caption.3}\protected@file@percent }
 \newlabel{tab:all_results}{{2}{2}{Test set performance across all models. P = macro precision, R = macro recall. Best AUROC per model family shown in bold}{table.caption.3}{}}
-\abx@aux@page{12}{2}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Per-class AUROC across all models.}}{2}{table.caption.4}\protected@file@percent }
 \newlabel{tab:per_class_auroc}{{3}{2}{Per-class AUROC across all models}{table.caption.4}{}}
+\abx@aux@page{11}{2}
+\abx@aux@page{12}{2}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Design Decisions and Limitations}{2}{section.3}\protected@file@percent }
+\newlabel{sec:design}{{3}{2}{Design Decisions and Limitations}{section.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Model complexity and mean inference time per recording.}}{2}{table.caption.5}\protected@file@percent }
+\newlabel{tab:model_complexity}{{4}{2}{Model complexity and mean inference time per recording}{table.caption.5}{}}
 \abx@aux@page{13}{2}
 \abx@aux@page{14}{2}
-\abx@aux@read@bbl@mdfivesum{AAE8B39EF97F310F3A7C7B62DFCAE634}
-\gdef \@abspage@last{3}
+\abx@aux@page{15}{2}
+\abx@aux@cite{0}{TCNs}
+\abx@aux@segm{0}{0}{TCNs}
+\abx@aux@cite{0}{TCNs}
+\abx@aux@segm{0}{0}{TCNs}
+\abx@aux@cite{0}{McKeen2025}
+\abx@aux@segm{0}{0}{McKeen2025}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces TCN architecture for ECG classification. Four dilated residual blocks progressively expand the receptive field across $d = 1, 2, 4, 8$, with Batch Normalisation, ReLU activation and dropout applied within each block. The model outputs raw logits across five diagnostic superclasses, with sigmoid activation applied during prediction only.}}{3}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:tcn_architecture}{{2}{3}{TCN architecture for ECG classification. Four dilated residual blocks progressively expand the receptive field across $d = 1, 2, 4, 8$, with Batch Normalisation, ReLU activation and dropout applied within each block. The model outputs raw logits across five diagnostic superclasses, with sigmoid activation applied during prediction only}{figure.caption.6}{}}
+\abx@aux@page{16}{3}
+\abx@aux@page{17}{3}
+\abx@aux@page{18}{3}
+\abx@aux@cite{0}{Lundberg2017SHAP}
+\abx@aux@segm{0}{0}{Lundberg2017SHAP}
+\abx@aux@cite{0}{Schlapfer2017ComputerInterpretedECG}
+\abx@aux@segm{0}{0}{Schlapfer2017ComputerInterpretedECG}
+\abx@aux@cite{0}{Wagner2024ExplainingDeepLearningECG}
+\abx@aux@segm{0}{0}{Wagner2024ExplainingDeepLearningECG}
+\abx@aux@cite{0}{Chawla2002}
+\abx@aux@segm{0}{0}{Chawla2002}
+\abx@aux@cite{0}{Jha2025}
+\abx@aux@segm{0}{0}{Jha2025}
+\abx@aux@cite{0}{McKeen2025}
+\abx@aux@segm{0}{0}{McKeen2025}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Per-class binary confusion matrices for the TCN on the test set. HYP shows notably high false positives (281) relative to true positives (208), suggesting the model produces broad positive predictions for hypertrophy rather than a precise discriminative signal.}}{4}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:confusion_matrices}{{3}{4}{Per-class binary confusion matrices for the TCN on the test set. HYP shows notably high false positives (281) relative to true positives (208), suggesting the model produces broad positive predictions for hypertrophy rather than a precise discriminative signal}{figure.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Mean |SHAP| per lead per class. V1 and V2 are consistently the most influential leads across all classes.}}{4}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:shap_lead}{{4}{4}{Mean |SHAP| per lead per class. V1 and V2 are consistently the most influential leads across all classes}{figure.caption.8}{}}
+\abx@aux@page{19}{4}
+\abx@aux@page{20}{4}
+\abx@aux@page{21}{4}
+\abx@aux@page{22}{4}
+\abx@aux@page{23}{4}
+\abx@aux@page{24}{4}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Training loss, validation AUROC and validation F1 across epochs. Validation loss diverges from training loss whilst AUROC plateaus, supporting the use of validation AUROC as the early stopping criterion.}}{5}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:training_curves}{{5}{5}{Training loss, validation AUROC and validation F1 across epochs. Validation loss diverges from training loss whilst AUROC plateaus, supporting the use of validation AUROC as the early stopping criterion}{figure.caption.9}{}}
+\abx@aux@read@bbl@mdfivesum{A7E73E996364D4E78CC1B10BD6DC086C}
+\gdef \@abspage@last{6}
