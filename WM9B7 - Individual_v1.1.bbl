@@ -19,6 +19,38 @@
 
 \refsection{0}
   \datalist[entry]{nyt/global//global/global}
+    \entry{Random_Forests}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=c4de625aef3b09e83edf76c200750fc6}{%
+           family={Breiman},
+           familyi={B\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c4de625aef3b09e83edf76c200750fc6}
+      \strng{fullhash}{c4de625aef3b09e83edf76c200750fc6}
+      \strng{bibnamehash}{c4de625aef3b09e83edf76c200750fc6}
+      \strng{authorbibnamehash}{c4de625aef3b09e83edf76c200750fc6}
+      \strng{authornamehash}{c4de625aef3b09e83edf76c200750fc6}
+      \strng{authorfullhash}{c4de625aef3b09e83edf76c200750fc6}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Machine Learning}
+      \field{month}{10}
+      \field{title}{Random Forests}
+      \field{volume}{45}
+      \field{year}{2001}
+      \field{pages}{5\bibrangedash 32}
+      \range{pages}{28}
+      \verb{doi}
+      \verb 10.1023/A:1010950718922
+      \endverb
+    \endentry
     \entry{Hannun2019Arrhythmia}{article}{}
       \name{author}{7}{}{%
         {{un=0,uniquepart=base,hash=7f86bf3854a4890041c71b1ca724782d}{%
@@ -146,6 +178,69 @@
       \verb 10.1161/CIRCULATIONAHA.106.180200
       \endverb
     \endentry
+    \entry{Pewsner2007}{article}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=692ccebf7a4350d7bcd0d4ec2bd440c2}{%
+           family={Pewsner},
+           familyi={P\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=aa0470267950e766d2c220045d0646cd}{%
+           family={Jüni},
+           familyi={J\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2f29454e6553ef6eab031956cb1f7469}{%
+           family={Egger},
+           familyi={E\bibinitperiod},
+           given={Matthias},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8612adda3a5087699993e2ba888a2065}{%
+           family={Battaglia},
+           familyi={B\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=26bf8488dfc76dc4ffff931e640a228e}{%
+           family={Sundström},
+           familyi={S\bibinitperiod},
+           given={Johan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1a1898cdf04e6c805b2518442e5a25d1}{%
+           family={Bachmann},
+           familyi={B\bibinitperiod},
+           given={Lucas\bibnamedelima M.},
+           giveni={L\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{5630b717760fcbd0de9f19d4fa6017fa}
+      \strng{fullhash}{1eb97e815df5c118d52c62aebfe84cf5}
+      \strng{bibnamehash}{5630b717760fcbd0de9f19d4fa6017fa}
+      \strng{authorbibnamehash}{5630b717760fcbd0de9f19d4fa6017fa}
+      \strng{authornamehash}{5630b717760fcbd0de9f19d4fa6017fa}
+      \strng{authorfullhash}{1eb97e815df5c118d52c62aebfe84cf5}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{BMJ}
+      \field{month}{10}
+      \field{number}{7622}
+      \field{title}{Accuracy of electrocardiography in diagnosis of left ventricular hypertrophy in arterial hypertension: systematic review}
+      \field{volume}{335}
+      \field{year}{2007}
+      \field{pages}{711}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1136/bmj.39276.636354.AE
+      \endverb
+    \endentry
     \entry{Schlapfer2017ComputerInterpretedECG}{article}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=46f4e17db8482fba0efcb767b64de288}{%
@@ -189,6 +284,42 @@
       \endverb
       \verb{url}
       \verb https://doi.org/10.1016/j.jacc.2017.07.723
+      \endverb
+    \endentry
+    \entry{Singh2023}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=685b19c4bbdaabd91d7592d4b01494ae}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8e9895e3bde5c02e66e272a0e99b2002}{%
+           family={Krishnan},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{022b608ec1d3b9be39d889d6b8e26aa3}
+      \strng{fullhash}{022b608ec1d3b9be39d889d6b8e26aa3}
+      \strng{bibnamehash}{022b608ec1d3b9be39d889d6b8e26aa3}
+      \strng{authorbibnamehash}{022b608ec1d3b9be39d889d6b8e26aa3}
+      \strng{authornamehash}{022b608ec1d3b9be39d889d6b8e26aa3}
+      \strng{authorfullhash}{022b608ec1d3b9be39d889d6b8e26aa3}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{BioMedical Engineering OnLine}
+      \field{number}{22}
+      \field{title}{{ECG} signal feature extraction trends in methods and applications}
+      \field{volume}{22}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.1186/s12938-023-01075-1
       \endverb
     \endentry
     \entry{Strodthoff2021}{article}{}
@@ -240,6 +371,74 @@
       \range{pages}{10}
       \verb{doi}
       \verb 10.1109/JBHI.2020.3022989
+      \endverb
+    \endentry
+    \entry{Thygesen2018MI}{article}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=8765f2a81f5fb8a3c2cda569dbc91424}{%
+           family={Thygesen},
+           familyi={T\bibinitperiod},
+           given={Kristian},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e044ded73ae54c6f368640d2675e5076}{%
+           family={Alpert},
+           familyi={A\bibinitperiod},
+           given={Joseph\bibnamedelima S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3cf056d3e852d037ba46a52c4d44b1a0}{%
+           family={Jaffe},
+           familyi={J\bibinitperiod},
+           given={Allan\bibnamedelima S.},
+           giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2e59ce56f462437177e9f7223a3ac8e7}{%
+           family={Chaitman},
+           familyi={C\bibinitperiod},
+           given={Bernard\bibnamedelima R.},
+           giveni={B\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=91836ff9856257503c96f3ad85193a98}{%
+           family={Bax},
+           familyi={B\bibinitperiod},
+           given={Jeroen\bibnamedelima J.},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c9c56bfcae9a5d7e97a4de74bccb752a}{%
+           family={Morrow},
+           familyi={M\bibinitperiod},
+           given={David\bibnamedelima A.},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=377c76a9d714676fb23cba7565fcf02e}{%
+           family={White},
+           familyi={W\bibinitperiod},
+           given={Harvey\bibnamedelima D.},
+           giveni={H\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{95264af2e547d86895218117ec70c5a6}
+      \strng{fullhash}{f551549719e9e9ff5c613b8209a4f2ca}
+      \strng{bibnamehash}{95264af2e547d86895218117ec70c5a6}
+      \strng{authorbibnamehash}{95264af2e547d86895218117ec70c5a6}
+      \strng{authornamehash}{95264af2e547d86895218117ec70c5a6}
+      \strng{authorfullhash}{f551549719e9e9ff5c613b8209a4f2ca}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Circulation}
+      \field{number}{20}
+      \field{title}{Fourth Universal Definition of Myocardial Infarction (2018)}
+      \field{volume}{138}
+      \field{year}{2018}
+      \field{pages}{e618\bibrangedash e651}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1161/CIR.0000000000000617
       \endverb
     \endentry
     \entry{dataset}{article}{}
@@ -334,48 +533,109 @@
       \verb https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)
       \endverb
     \endentry
-    \entry{Zhou2026}{misc}{}
-      \name{author}{4}{}{%
-        {{un=0,uniquepart=base,hash=8190cc4b5472941aec6dd8d65719474b}{%
-           family={Zhou},
+    \entry{Zhang2025ECGFM}{article}{}
+      \name{author}{12}{}{%
+        {{un=0,uniquepart=base,hash=c6d5921b57192ee6fba401b0bf37b126}{%
+           family={Zhang},
            familyi={Z\bibinitperiod},
-           given={Ya},
+           given={Shaoting},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6344fbce315d78ed05ec326575acfc3f}{%
+           family={Du},
+           familyi={D\bibinitperiod},
+           given={Yishan},
            giveni={Y\bibinitperiod},
            givenun=0}}%
-        {{un=0,uniquepart=base,hash=f1046d5d733461bf64c0366ddf71a664}{%
-           family={Yang},
-           familyi={Y\bibinitperiod},
-           given={Yujie},
-           giveni={Y\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=12c6e1c2692d3d8e977f1d7fdc2d9374}{%
-           family={Fan},
-           familyi={F\bibinitperiod},
-           given={Xiaohan},
-           giveni={X\bibinitperiod},
-           givenun=0}}%
-        {{un=0,uniquepart=base,hash=16e27adac1b31563e17c86920f0c910e}{%
-           family={Zhao},
-           familyi={Z\bibinitperiod},
-           given={Wei},
+        {{un=0,uniquepart=base,hash=c7767009d7591ffa9cbf2de2603cec12}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Wenji},
            giveni={W\bibinitperiod},
            givenun=0}}%
+        {{un=0,uniquepart=base,hash=f21a4ed72cecf1a34a54afff3a45b4b3}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Xianying},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=84a542f9aebfbdf6427a687170b3cd5a}{%
+           family={Cui},
+           familyi={C\bibinitperiod},
+           given={Fangfang},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1f1b5a611871b013dd18b84a54bbb23f}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Liang},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=407fb2d87a30a0f07251c55153f3c5ba}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Bei},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d2dfe03a9a79f671f2e9e5c36454134a}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Zhiqiang},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b3dbf52a72e9cc33195c19e4e188a453}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Ziqiang},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=09c280218eb8a92b0cb53422611309d8}{%
+           family={Xia},
+           familyi={X\bibinitperiod},
+           given={Qing},
+           giveni={Q\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cc5e843de0d6ba83b44404f3cb56f05d}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Tian},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=16f500cb339d313abef00243df704e3a}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Jie},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
       }
-      \strng{namehash}{4f34d3a7c300510468e42350226353bf}
-      \strng{fullhash}{5559e0e9bd5a5fbd319eabaa8297eab7}
-      \strng{bibnamehash}{4f34d3a7c300510468e42350226353bf}
-      \strng{authorbibnamehash}{4f34d3a7c300510468e42350226353bf}
-      \strng{authornamehash}{4f34d3a7c300510468e42350226353bf}
-      \strng{authorfullhash}{5559e0e9bd5a5fbd319eabaa8297eab7}
+      \strng{namehash}{680a4eebe90d6a786c974050973f4170}
+      \strng{fullhash}{fdde07190cc1db64f73d07e8d3bbef28}
+      \strng{bibnamehash}{680a4eebe90d6a786c974050973f4170}
+      \strng{authorbibnamehash}{680a4eebe90d6a786c974050973f4170}
+      \strng{authornamehash}{680a4eebe90d6a786c974050973f4170}
+      \strng{authorfullhash}{fdde07190cc1db64f73d07e8d3bbef28}
       \field{sortinit}{Z}
       \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{arXiv preprint arXiv:2509.12991v2}
-      \field{title}{Bridging Performance Gaps for {ECG} Foundation Models: A Post-Training Strategy}
-      \field{year}{2026}
+      \field{issn}{1566-2535}
+      \field{journaltitle}{Information Fusion}
+      \field{title}{ECGFM: A foundation model for ECG analysis trained on a multi-center million-ECG dataset}
+      \field{volume}{124}
+      \field{year}{2025}
+      \field{pages}{103363}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.inffus.2025.103363
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S1566253525004361
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S1566253525004361
+      \endverb
     \endentry
   \enddatalist
 \endrefsection

@@ -1,15 +1,15 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'WM9B7 - Individual_v1.1.blg'
-[37] biber:340> INFO - === Wed Apr 29, 2026, 08:59:31
-[45] Biber.pm:419> INFO - Reading 'WM9B7 - Individual_v1.1.bcf'
-[73] Biber.pm:979> INFO - Found 7 citekeys in bib section 0
-[79] Biber.pm:4419> INFO - Processing section 0
-[84] Biber.pm:4610> INFO - Looking for bibtex file 'references.bib' for section 0
-[85] bibtex.pm:1713> INFO - LaTeX decoding ...
+[42] biber:340> INFO - === Wed Apr 29, 2026, 10:35:28
+[50] Biber.pm:419> INFO - Reading 'WM9B7 - Individual_v1.1.bcf'
+[79] Biber.pm:979> INFO - Found 11 citekeys in bib section 0
+[85] Biber.pm:4419> INFO - Processing section 0
+[90] Biber.pm:4610> INFO - Looking for bibtex file 'references.bib' for section 0
+[91] bibtex.pm:1713> INFO - LaTeX decoding ...
 [105] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
-[155] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[155] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[155] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
-[155] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
-[161] bbl.pm:660> INFO - Writing 'WM9B7 - Individual_v1.1.bbl' with encoding 'UTF-8'
-[163] bbl.pm:763> INFO - Output to WM9B7 - Individual_v1.1.bbl
+[172] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[172] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[172] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[172] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[180] bbl.pm:660> INFO - Writing 'WM9B7 - Individual_v1.1.bbl' with encoding 'UTF-8'
+[183] bbl.pm:763> INFO - Output to WM9B7 - Individual_v1.1.bbl

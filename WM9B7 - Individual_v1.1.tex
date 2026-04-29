@@ -92,7 +92,7 @@ urlcolor   = black
 	
 	These challenges have subsequently motivated research into the automation 
 	of ECG classification, with early deep learning approaches demonstrating 
-	cardiologist-level accuracy \parencite{Hannun2019Arrhythmia} with more recent foundation models continuing to advance the field \parencite{Zhou2026}. This paper therefore presents a systematic 
+	cardiologist-level accuracy \parencite{Hannun2019Arrhythmia} with more recent foundation models continuing to advance the field \parencite{Zhang2025ECGFM}. This paper therefore presents a systematic 
 	comparison of traditional machine learning and deep learning techniques 
 	for multi-label classification using the PTB-XL dataset \parencite{dataset}, 
 	a widely used ECG classification benchmark \parencite{Strodthoff2021}, 
@@ -114,9 +114,7 @@ urlcolor   = black
 	21{,}417 carry at least one of five diagnostic superclasses, 
 	summarised in Table~\ref{tab:classes}. It is worth additionally 
 	noting that these classes represent a reduced-scope task relative 
-	to the full 71-class diagnostic label set, and that the dataset 
-	originates from a single clinical centre, placing inherent limits 
-	on the generalisability of models trained solely on this data.
+	to the full set of 71 SCP-ECG diagnostic, form and rhythm statements. The dataset also originates from a single clinical centre, placing  limits on the generalisability of models trained solely on this data.
 	
 	The comparison includes four deep learning architectures: Long Short-Term Memory (LSTM), 
 	Gated Recurrent Unit (GRU), Temporal Convolutional Network (TCN), 
@@ -149,5 +147,124 @@ urlcolor   = black
 		\label{tab:classes}
 	\end{table}
 	
+	
+	% -----------------------------------------------------------------------
+	\section{Traditional Machine Learning versus Deep Learning}
+	\label{sec:ml_vs_dl}
+	% -----------------------------------------------------------------------
+	
+	The core difference between traditional machine learning and deep learning for ECG classification lies in how the data is represented to each model. Traditional ML techniques rely on a set of hand-crafted features, developed using the digital biomarker framework \parencite{Singh2023} and detailed in Appendix~\ref{app:features},
+	to represent each 12-lead ECG as a fixed-length numerical vector of
+	descriptive attributes prior to classification. These features are
+	standardised using training-set statistics only, preventing
+	information leakage from the validation and test sets.
+	
+	This contrasts with the deep learning models, which operate directly
+	on per-lead normalised multichannel waveform tensors, with each ECG
+	represented as a $12 \times 1{,}000$ input. This allows the models
+	to automatically extract and learn both temporal and cross-lead
+	dependencies without explicit feature engineering. All models are
+	evaluated on identical PTB-XL patient-level stratified splits, with
+	no patient overlap between training, validation and test sets.
+	
+	Both model families are evaluated using macro AUROC as the primary
+	metric, which measures threshold-independent discriminative
+	performance, consistent with PTB-XL benchmarking literature
+	\parencite{Strodthoff2021}. Macro averaging weights each class
+	equally, preventing dominant classes such as NORM from masking
+	minority class behaviour. Macro F1 is additionally reported at a
+	fixed threshold of 0.5 to capture practical classification
+	performance, although no threshold optimisation or probability
+	calibration was performed.
+	
+	\begin{table}[htbp]
+		\centering
+		\small
+		\begin{tabular}{lcccc}
+			\toprule
+			\textbf{Model} & \textbf{AUROC} & \textbf{F1} 
+			& \textbf{P} & \textbf{R} \\
+			\midrule
+			\textbf{TCN}  & \textbf{0.9277} & \textbf{0.7396} 
+			& \textbf{0.680} & \textbf{0.829} \\
+			GRU           & 0.9231 & 0.7386 & 0.668 & 0.832 \\
+			LSTM          & 0.9130 & 0.7047 & 0.627 & 0.820 \\
+			Transformer   & 0.9037 & 0.6986 & 0.621 & 0.805 \\
+			\midrule
+			\textbf{LR}   & \textbf{0.8724} & \textbf{0.6485} 
+			& \textbf{0.564} & \textbf{0.770} \\
+			SVM (RBF)     & 0.8693 & 0.6502 & 0.666 & 0.641 \\
+			Random Forest & 0.8695 & 0.5852 & 0.785 & 0.488 \\
+			\bottomrule
+		\end{tabular}
+		\caption{Test set performance across all models. P = macro
+			precision, R = macro recall. Best AUROC per model family
+			shown in bold.}
+		\label{tab:all_results}
+	\end{table}
+	
+	\newpage
+
+	As shown in Table~\ref{tab:all_results}, the deep learning models
+	achieved stronger overall performance than the traditional baselines,
+	with a mean AUROC of 0.917 compared with 0.870 and a mean F1 of
+	0.720 compared with 0.628. This suggests that models operating
+	directly on the multichannel waveform were better able to exploit
+	the temporal structure of the ECG signal than models relying on
+	fixed-length engineered feature vectors.
+	
+	Interestingly, all three traditional ML classifiers achieved similar
+	AUROC values, lying within 0.003 of one another (0.8693--0.8724).
+	Logistic Regression, SVM and Random Forest use fundamentally
+	different classification mechanisms, yet this convergence suggests
+	that performance was constrained less by the choice of classifier
+	and more by the representational limits of the hand-crafted feature
+	set. The engineered features appear to provide a useful but
+	compressed summary of ECG morphology, rhythm and inter-lead
+	relationships, while likely discarding dynamic temporal information
+	preserved in the waveform representation.
+	
+	Furthermore, Random Forest demonstrates why AUROC and F1 must be interpreted together. Although AUROC of 0.870 is comparable with the other architectures, its F1 score falls to 0.585, with high precision 0.785 but low recall 0.488. This suggests the model retained a reasonable threshold-independent discrimination, but made conservative positive predictions at the fixed threshold. Class weights were applied in training suggesting this behaviour as a result of thresholding and calibration rather than majority-class bias \parencite{Random_Forests}. In a clinical screening context this
+	is particularly important, as missed positive cases are
+	generally more costly than false positives, especially for minority
+	classes such as HYP at only 12.4\% of records.
+	 
+	
+	\begin{table}[htbp]
+		\centering
+		\small
+		\begin{tabular}{lrrrrr}
+			\toprule
+			\textbf{Model} & \textbf{CD} & \textbf{HYP} & \textbf{MI}
+			& \textbf{NORM} & \textbf{STTC} \\
+			\midrule
+			TCN         & 0.923 & 0.904 & 0.928 & 0.948 & 0.936 \\
+			GRU         & 0.921 & 0.894 & 0.931 & 0.944 & 0.926 \\
+			LSTM        & 0.902 & 0.889 & 0.911 & 0.941 & 0.923 \\
+			Transformer & 0.890 & 0.891 & 0.894 & 0.929 & 0.915 \\
+			\midrule
+			LR          & 0.865 & 0.876 & 0.841 & 0.892 & 0.888 \\
+			RF          & 0.853 & 0.883 & 0.835 & 0.894 & 0.883 \\
+			SVM         & 0.857 & 0.857 & 0.845 & 0.904 & 0.884 \\
+			\bottomrule
+		\end{tabular}
+		\caption{Per-class AUROC across all models.}
+		\label{tab:per_class_auroc}
+	\end{table}
+	
+	The per-class breakdown in Table~\ref{tab:per_class_auroc} reveals
+	where the DL advantage is most pronounced. MI shows the largest gap
+	between the best DL model (GRU: 0.931) and the best ML model
+	(SVM: 0.845), a difference of 0.086. This is consistent with MI's
+	diagnostic signature relying on subtle temporal ST-elevation
+	patterns that are likely compressed or lost when the waveform is
+	reduced to a fixed-length feature vector \parencite{Thygesen2018MI},
+	and represents the clearest evidence that preserving temporal
+	waveform structure is diagnostically useful.
+	
+	HYP remained comparatively difficult, particularly for the deep learning models, and showed the smallest separation between the best DL and ML results of 0.904 (TCN) and the best ML result of 0.883 (RF). This is likely a result of both the class imbalance discussed above, reducing the available training signals for HYP relative positive cases. Additionally voltage-based criteria are known to show poor sensitivity in clinical practice \parencite{Pewsner2007}, suggesting that the ECG signal itself may be insufficient for reliable HYP classification regardless of modelling approach. The fact that both paradigms show similar performance supports this, demonstrating a property of the problem	rather than a limitation of either approach. 
+	
+	These findings therefore support the use of deep learning for this task. The consistent DL advantage across all five diagnostic superclasses, combined with the convergence of ML classifiers towards a common representational ceiling, suggest that the automatic feature extraction from preprocessed waveform data captures diagnostically relevant temporal structure that the feature engineered set fail to represent. 
+
 \end{document}
 	
