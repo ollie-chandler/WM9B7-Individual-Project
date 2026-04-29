@@ -1,0 +1,373 @@
+\begin{center}
+	{\Large\bfseries Appendix}\\[4pt]
+\end{center}
+\vspace{1em}
+
+% =============================================================================
+\section{AI Declaration}
+% =============================================================================
+
+Throughout this project I have used OpenAI's ChatGPT, Anthropic's Claude, and Google's Gemini to support structure and code scaffolding, in line with the university's policy on AI collaboration.
+
+AI tools have been particularly useful in helping me understand domain-specific cardiological phrasing found in the literature, and in breaking down complex concepts such as the diagnostic characteristics of the five PTB-XL superclasses. This has allowed me to develop a deeper understanding of the task, informing my interpretation of model behaviour and helping guide my hyperparameter choices for each model.
+
+Throughout this project, AI tools have assisted with the coding portions of the task, specifically through the development of code scaffolds for data preprocessing and a multi-threaded KaggleHub downloader. I also utilized AI for debugging and refactoring guidance to ensure cross-device portability. Furthermore, AI tools were used during the drafting of this report for grammar checks, generating the TCN architecture diagram, and structuring my initial notes to improve the overall flow and readability of the paper.
+
+All AI-generated outputs have been critically evaluated before inclusion, and the architectural decisions, experimental design, and critical analysis within this work remain my own.
+
+% =============================================================================
+\section{PTB-XL Dataset Licence}
+% =============================================================================
+
+The PTB-XL dataset \parencite{dataset} is distributed under the Creative Commons Attribution 4.0 International Public License (CC BY 4.0). Under this licence, users are permitted to share and adapt the material for any purpose, including commercially, provided that appropriate credit is given, a link to the licence is provided, and any modifications are indicated.
+
+The full licence text is available at: \url{https://creativecommons.org/licenses/by/4.0/legalcode}
+
+This project complies with the licence by:
+\begin{itemize}
+	\item Citing the original dataset publication \parencite{dataset} throughout the report and notebook.
+	\item Acknowledging PhysioNet as the dataset host.
+	\item Indicating where the data has been modified (preprocessing, fold-based splitting, feature engineering).
+\end{itemize}
+
+% =============================================================================
+\newpage
+\section{Feature Engineering for Traditional ML Baselines}
+\label{app:features}
+% =============================================================================
+
+The features used for the ML baselines within the project are informed from ECG feature engineering literature \parencite{Luz2016}, which groups features into four broad categories: statistical features, morphological/temporal features, frequency-domain descriptors, and inter-lead relationships.
+
+Statistical features summarise the amplitude distributions of each lead, providing an overview of signal variance. Morphological and temporal features act as descriptors for heart rate rhythm and waveform shape, capturing the timing and geometry of the cardiac cycles. Frequency-domain features capture how the ECG signal energy is distributed across specific spectral bands capturing frequency shift within the ECG, which is essential for capturing conditions such as heart arrhythmia. Finally, inter-lead correlation features have been used as different leads of the 12-lead ECG provide complimentary views of the cardiac cycle, allowing the models to capture the three-dimensional electrical heart activity. 
+
+The use of these feature groups is well documented in literature regarding machine learning approaches to the PTB-XL dataset. This methodology follows the "digital biomarker" pipeline, where signal morphology, rhythm regularity, and spectral density are engineered feature inputs \parencite{Singh2023, Assaraf2020}. 
+
+\begin{longtable}{p{3.2cm} p{3.6cm} p{7.2cm}}
+	\caption{Feature engineering summary for traditional machine learning models.}
+	\label{tab:feature_engineering_appendix} \\
+	\toprule
+	\textbf{Category} & \textbf{Feature name} & \textbf{Description} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Category} & \textbf{Feature name} & \textbf{Description} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	
+	Statistical & mean & Mean amplitude of the signal \\
+	Statistical & std & Standard deviation of the signal \\
+	Statistical & min & Minimum amplitude \\
+	Statistical & max & Maximum amplitude \\
+	Statistical & median & Median amplitude \\
+	Statistical & skewness & Skewness of the amplitude distribution \\
+	Statistical & kurtosis & Kurtosis of the amplitude distribution \\
+	Statistical & iqr & Interquartile range, Q3 minus Q1 \\
+	Statistical & rms & Root mean square amplitude \\
+	Statistical & zero\_crossings & Number of times the signal crosses its mean \\
+	Morphological / temporal & peak\_to\_peak & Peak-to-peak amplitude, max minus min \\
+	Morphological / temporal & energy & Sum of squared amplitudes \\
+	Morphological / temporal & n\_peaks & Number of detected peaks \\
+	Morphological / temporal & mean\_peak\_interval & Mean interval between detected peaks in seconds \\
+	Morphological / temporal & std\_peak\_interval & Standard deviation of peak intervals \\
+	Morphological / temporal & approx\_hr & Approximate heart rate from mean peak interval \\
+	Morphological / temporal & diff1\_mean & Mean absolute first derivative \\
+	Morphological / temporal & diff1\_std & Standard deviation of first derivative \\
+	Morphological / temporal & diff1\_max & Maximum absolute first derivative \\
+	Morphological / temporal & diff2\_mean & Mean absolute second derivative \\
+	Morphological / temporal & diff2\_std & Standard deviation of second derivative \\
+	Frequency-domain & dominant\_freq & Dominant non-zero FFT frequency \\
+	Frequency-domain & spectral\_centroid & Power-weighted spectral centroid \\
+	Frequency-domain & power\_vlf & Relative power in frequencies $\leq$ 0.5 Hz \\
+	Frequency-domain & power\_lf & Relative power in frequencies 0.5--5 Hz \\
+	Frequency-domain & power\_mf & Relative power in frequencies 5--15 Hz \\
+	Frequency-domain & power\_hf & Relative power in frequencies 15--40 Hz \\
+	Inter-lead & corr\_I\_II & Correlation between Lead I and Lead II \\
+	Inter-lead & corr\_V1\_V6 & Correlation between Lead V1 and Lead V6 \\
+	Inter-lead & corr\_aVR\_aVL & Correlation between Lead aVR and Lead aVL \\
+	Inter-lead & corr\_II\_V5 & Correlation between Lead II and Lead V5 \\
+\end{longtable}
+
+% =============================================================================
+\newpage
+\section{Model Hyperparameter Configurations}
+\label{app:hyperparams}
+% =============================================================================
+
+All hyperparameters reflect the final configuration used in the submitted notebook.
+
+% ── D.1: Shared Training ─────────────────────────────────────────────────────
+\subsection{Shared Training Configuration (All Deep Learning Models)}
+
+\begin{table}[H]
+	\centering
+	\caption{Shared training hyperparameters across all deep learning models.}
+	\label{tab:shared_training}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Optimiser & Adam & Standard for biomedical time series \parencite{Kingma2014Adam, Strodthoff2021}. \\[4pt]
+		Learning rate & $1 \times 10^{-3}$ & Standard starting rate \parencite{Kingma2014Adam}, reduced dynamically on plateau. \\[4pt]
+		Weight decay & $1 \times 10^{-4}$ & Modest L2 penalty to mitigate overfitting. \\[4pt]
+		Batch size & 128 & Balances memory efficiency and stable gradient estimates. \\[4pt]
+		Max epochs & 30 & Sufficient upper bound for early stopping convergence. \\[4pt]
+		Early stopping patience & 7 & Tolerates short plateaus without premature termination. \\[4pt]
+		Early stopping metric & Val AUROC & Robust to class imbalance for multi-label selection \parencite{Strodthoff2021}. \\[4pt]
+		LR scheduler & ReduceLROnPlateau (max, factor=0.5, patience=3) & Allows finer convergence dynamically. \\[4pt]
+		Gradient clipping & max\_norm = 1.0 & Mitigates exploding gradients \parencite{Pascanu2013}. \\[4pt]
+		Loss function & BCEWithLogitsLoss + pos\_weight & Stable multi-label classification handling class imbalance. \\[4pt]
+		Class weights & NORM:1.25, MI:2.90, STTC:3.18, CD:3.37, HYP:7.06 & Inverse-frequency weighting to address minority classes. \\[4pt]
+		Random seed & 42 & Ensures full reproducibility. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% ── D.2: Augmentation ────────────────────────────────────────────────────────
+\subsection{Data Augmentation (Training Set Only)}
+
+\begin{table}[H]
+	\centering
+	\caption{Data augmentation applied to the training set only.}
+	\label{tab:augmentation}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Technique} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Gaussian noise & p=0.5, $\sigma$=0.05 & Simulates common clinical sensor noise \parencite{Jha2025}. \\[4pt]
+		Amplitude scaling & p=0.3, scale $\sim U[0.8, 1.2]$ & Simulates inter-patient gain and electrode variations. \\[4pt]
+		Time shift & p=0.3, shift $\sim U[-50, 50]$ samples & Simulates recording alignment differences. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% ── D.3: Normalisation ───────────────────────────────────────────────────────
+\subsection{Input Normalisation}
+
+\begin{table}[H]
+	\centering
+	\caption{Input normalisation strategy.}
+	\label{tab:normalisation}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Parameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Method & Per-lead z-score (StandardScaler) & Prevents individual leads from dominating the loss. \\[4pt]
+		Fit set & Training set only & Prevents data leakage. \\[4pt]
+		Application & transform() on val and test & Reflects realistic deployment conditions. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% ── D.4: Deep Learning Architectures ─────────────────────────────────────────
+\newpage
+\subsection{Deep Learning Architecture Configurations}
+
+\subsubsection{Bidirectional LSTM}
+
+\begin{table}[H]
+	\centering
+	\caption{Bidirectional LSTM hyperparameter configuration.}
+	\label{tab:bilstm}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Architecture & Bidirectional LSTM \parencite{Hochreiter1997LSTM} & Captures bidirectional context from offline segments. \\[4pt]
+		Hidden size & 128 per direction & Sufficient capacity for multi-label classification. \\[4pt]
+		Layers & 2 & Enables hierarchical temporal abstraction. \\[4pt]
+		Dropout & 0.3 & Prevents overfitting \parencite{Srivastava2014Dropout}. \\[4pt]
+		Classifier head & $256 \rightarrow \text{Linear}(64) \rightarrow \text{BN} \rightarrow \text{ReLU} \rightarrow \text{Dropout} \rightarrow \text{Linear}(5)$ & Reduces dimensionality; stabilised by BatchNorm \parencite{Ioffe2015BatchNorm}. \\[4pt]
+		Total parameters & 557,573 & Largest DL model due to LSTM gating complexity. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection{Bidirectional GRU}
+
+\begin{table}[H]
+	\centering
+	\caption{Bidirectional GRU hyperparameter configuration.}
+	\label{tab:bigru}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Architecture & Bidirectional GRU \parencite{Cho2014GRU} & Simpler gating reduces parameters vs.\ LSTM. \\[4pt]
+		Hidden size & 128 per direction & Matched to LSTM for fair comparison. \\[4pt]
+		Layers & 2 & Consistent with LSTM. \\[4pt]
+		Dropout & 0.3 & Consistent with LSTM. \\[4pt]
+		Classifier head & $256 \rightarrow \text{Linear}(64) \rightarrow \text{BN} \rightarrow \text{ReLU} \rightarrow \text{Dropout} \rightarrow \text{Linear}(5)$ & Identical to LSTM head. \\[4pt]
+		Total parameters & 422,405 & Fewer parameters than LSTM due to simpler gating. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection{Temporal Convolutional Network (TCN)}
+
+\begin{table}[H]
+	\centering
+	\caption{TCN hyperparameter configuration.}
+	\label{tab:tcn}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Architecture & Causal dilated TCN \parencite{TCNs} & Expands receptive field efficiently. \\[4pt]
+		Kernel size & 7 & Captures fine-grained morphological features. \\[4pt]
+		Dilation factors & 1, 2, 4, 8 (per block) & Standard exponential dilation \parencite{TCNs}. \\[4pt]
+		Number of blocks & 4 & Covers roughly one cardiac cycle. \\[4pt]
+		Hidden channels & 64 & Balances capacity and efficiency. \\[4pt]
+		Dropout & 0.2 & Applied after each convolutional layer. \\[4pt]
+		Residual connections & 1$\times$1 Conv (block 1), Identity (blocks 2--4) & Preserves gradient flow \parencite{He2016ResNet}. \\[4pt]
+		Causality & Causal (left-padding only) & Appropriate for pre-recorded segments. \\[4pt]
+		Total parameters & 208,773 & Highly parameter-efficient. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection{Lightweight Transformer}
+
+\begin{table}[H]
+	\centering
+	\caption{Lightweight Transformer hyperparameter configuration.}
+	\label{tab:transformer}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Architecture & Lightweight Transformer Encoder \parencite{Vaswani2017Attention} & Evaluates global sequence modelling. \\[4pt]
+		Input projection & Conv1d($12{\rightarrow}64$, k=7, stride=4) & Reduces self-attention complexity. \\[4pt]
+		d\_model & 64 & Minimises overfitting risk. \\[4pt]
+		Attention heads & 4 & Enables parallel attention \parencite{Vaswani2017Attention}. \\[4pt]
+		Encoder layers & 2 & Appropriate depth for dataset size. \\[4pt]
+		Feedforward dim & 128 ($64{\rightarrow}128{\rightarrow}64$) & Standard dimensional expansion \parencite{Vaswani2017Attention}. \\[4pt]
+		Positional encoding & Sinusoidal \parencite{Vaswani2017Attention} & Injects necessary temporal context. \\[4pt]
+		Activation & GELU \parencite{Hendrycks2016GELU} & Standard feedforward activation. \\[4pt]
+		Dropout & 0.2 & Standard regularisation. \\[4pt]
+		Sequence aggregation & Mean pooling over tokens & Creates fixed-length representation. \\[4pt]
+		Total parameters & 72,837 & Smallest model; limited by dataset size. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% ── D.5: Traditional ML ──────────────────────────────────────────────────────
+\newpage
+\subsection{Traditional ML Baseline Configurations}
+
+\subsubsection{Logistic Regression}
+
+\begin{table}[H]
+	\centering
+	\caption{Logistic Regression hyperparameter configuration.}
+	\label{tab:lr}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Algorithm & Logistic Regression (OvR) & Interpretable multi-label linear baseline. \\[4pt]
+		Regularisation C & 1.0 & Provides moderate L2 regularisation. \\[4pt]
+		Solver & lbfgs & Efficient and reliable convergence. \\[4pt]
+		Class weight & balanced & Handles class imbalance. \\[4pt]
+		Max iterations & 1000 & Ensures convergence. \\[4pt]
+		Feature input & 327 engineered features (scaled) & Utilises engineered features (Appendix~\ref{app:features}). \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection{Support Vector Machine (RBF)}
+
+\begin{table}[H]
+	\centering
+	\caption{SVM (RBF) hyperparameter configuration.}
+	\label{tab:svm}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Algorithm & SVM RBF (OvR) \parencite{Cortes1995SVM} & Enables non-linear multi-label boundaries. \\[4pt]
+		C (regularisation) & 10.0 & Compensates for lower-dimensional feature space. \\[4pt]
+		Kernel & RBF (gamma=scale) & Standard non-linear mapping. \\[4pt]
+		Probability & False (decision\_function) & Avoids expensive Platt scaling. \\[4pt]
+		Class weight & balanced & Handles class imbalance. \\[4pt]
+		Feature input & 327 engineered features (scaled) & Utilises engineered features (Appendix~\ref{app:features}). \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection{Random Forest}
+
+\begin{table}[H]
+	\centering
+	\caption{Random Forest hyperparameter configuration.}
+	\label{tab:rf}
+	\begin{tabular}{p{3.5cm} p{3.5cm} p{7cm}}
+		\toprule
+		\textbf{Hyperparameter} & \textbf{Value} & \textbf{Justification} \\
+		\midrule
+		Algorithm & Random Forest (OvR) \parencite{Random_Forests} & Non-linear ensemble baseline. \\[4pt]
+		n\_estimators & 300 & Stable performance. \\[4pt]
+		max\_depth & 20 & Prevents overfitting. \\[4pt]
+		min\_samples\_split & 5 & Prevents fine-grained splitting. \\[4pt]
+		min\_samples\_leaf & 2 & Smooths leaf predictions. \\[4pt]
+		Class weight & balanced & Prevents majority class bias. \\[4pt]
+		Feature input & 327 engineered features (scaled) & Utilises engineered features (Appendix~\ref{app:features}). \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+% =============================================================================
+\newpage
+\section{Full Per-Class Performance}
+\label{app:per_class}
+% =============================================================================
+
+Tables~\ref{tab:per_class_auroc_full} and~\ref{tab:per_class_f1_full} report
+per-class AUROC and F1-score across all seven models, supplementing the
+TCN/LR comparison shown in Table~3 of the main report.
+
+\begin{table}[H]
+	\centering
+	\caption{Per-class AUROC for all models on the held-out test set.}
+	\label{tab:per_class_auroc_full}
+	\small
+	\begin{tabular}{lccccc}
+		\toprule
+		\textbf{Model} & \textbf{CD} & \textbf{HYP} & \textbf{MI}
+		& \textbf{NORM} & \textbf{STTC} \\
+		\midrule
+		TCN                 & 0.923 & 0.904 & 0.928 & 0.948 & 0.936 \\
+		GRU                 & 0.921 & 0.894 & 0.931 & 0.944 & 0.926 \\
+		LSTM                & 0.902 & 0.889 & 0.911 & 0.941 & 0.923 \\
+		Transformer         & 0.891 & 0.891 & 0.894 & 0.929 & 0.915 \\
+		\midrule
+		Logistic Regression & 0.865 & 0.876 & 0.841 & 0.892 & 0.888 \\
+		Random Forest       & 0.853 & \textbf{0.883} & 0.835 & 0.894 & 0.883 \\
+		SVM (RBF)           & 0.857 & 0.857 & 0.845 & 0.904 & 0.884 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Per-class F1-score for all models on the held-out test set.}
+	\label{tab:per_class_f1_full}
+	\small
+	\begin{tabular}{lccccc}
+		\toprule
+		\textbf{Model} & \textbf{CD} & \textbf{HYP} & \textbf{MI}
+		& \textbf{NORM} & \textbf{STTC} \\
+		\midrule
+		TCN                 & 0.768 & 0.553 & 0.750 & 0.858 & 0.769 \\
+		GRU                 & 0.735 & 0.592 & 0.762 & 0.858 & 0.747 \\
+		LSTM                & 0.711 & 0.543 & 0.714 & 0.852 & 0.704 \\
+		Transformer         & 0.710 & 0.543 & 0.695 & 0.832 & 0.716 \\
+		\midrule
+		Logistic Regression & 0.655 & 0.516 & 0.621 & 0.796 & 0.655 \\
+		Random Forest       & 0.620 & 0.537 & 0.489 & 0.797 & 0.482 \\
+		SVM (RBF)           & 0.634 & 0.548 & 0.608 & 0.811 & 0.651 \\
+		\bottomrule
+	\end{tabular}
+\end{table}

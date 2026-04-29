@@ -1,0 +1,449 @@
+\documentclass[twocolumn]{article}
+
+% -----------------------------------------------------------------------
+% Page geometry
+% -----------------------------------------------------------------------
+\usepackage[a4paper, margin=1.4cm, columnsep=16pt]{geometry}
+
+% -----------------------------------------------------------------------
+% Core typography
+% -----------------------------------------------------------------------
+\usepackage{microtype}          % improved justification & hyphenation
+\usepackage{parskip}            % paragraph spacing instead of indent
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% -----------------------------------------------------------------------
+% Figures, tables, maths
+% -----------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{stfloats}
+\usepackage{cuted}
+\usepackage{caption}
+\usepackage{longtable}
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\usepackage{balance}            % equalise final-page columns
+
+% -----------------------------------------------------------------------
+% Colours & hyperlinks  (load hyperref last, before biblatex)
+% -----------------------------------------------------------------------
+\usepackage{xcolor}
+\usepackage[
+colorlinks = true,
+linkcolor  = black,
+citecolor  = black,
+urlcolor   = black
+]{hyperref}
+
+% -----------------------------------------------------------------------
+% Bibliography
+% -----------------------------------------------------------------------
+\usepackage[backend=biber, style=authoryear]{biblatex}
+\addbibresource{references.bib}
+
+% -----------------------------------------------------------------------
+% Float spacing
+% -----------------------------------------------------------------------
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 4pt}
+
+% -----------------------------------------------------------------------
+% Document metadata
+% -----------------------------------------------------------------------
+\title{Deep Learning for Multi-Label ECG Classification on PTB-XL \\[4pt]
+	\normalsize WM9B7 -- Individual Assignment}
+\author{Oliver Chandler - 5698218}
+\date{April 2026}
+
+% =======================================================================
+\begin{document}
+	% =======================================================================
+	
+	\maketitle
+	
+	% -----------------------------------------------------------------------
+	\section{Introduction}
+	% -----------------------------------------------------------------------
+	
+	Cardiovascular disease remains one of the leading causes of premature
+	death worldwide, accounting for an estimated 19.8 million deaths in 2022
+	\parencite{who_cvd}. The 12-lead electrocardiogram (ECG) is one of the most
+	widely used diagnostic tools in cardiology \parencite{ECG}, but interpretation
+	of these recordings requires specialist domain knowledge. This paper explores
+	the use of deep learning for ECG classification, with the aim of reducing
+	diagnostic times and increasing scalability to serve the wider healthcare
+	industry where resources may be limited.
+	
+	This project aims to explore the use of applied deep learning techniques
+	for the multi-label classification of ECG recordings using the PTB-XL
+	dataset \parencite{dataset}, a large-scale publicly available annotated
+	collection of 21{,}837 12-lead ECG records, of which 21{,}417 contain one of the five diagnostic superclasses. Each record is mapped to one or
+	more of five super-diagnostic classes, shown in Table~\ref{tab:classes}.
+	
+	Figure~\ref{fig:example_12_lead_ecg} shows an example 12-lead ECG recording
+	from the dataset, highlighting the multichannel time-series structure used as
+	input to the deep learning models.
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{figures/example_12_lead_ecg_square_multicolour.png}
+		\caption{Example 12-lead ECG recording from the PTB-XL dataset.}
+		\label{fig:example_12_lead_ecg}
+	\end{figure}
+	
+	\begin{table}[htbp]
+		\centering
+		\small
+		\begin{tabular}{r l l}
+			\toprule
+			\textbf{Records} & \textbf{Superclass} & \textbf{Description} \\
+			\midrule
+			9{,}528 & NORM & Normal ECG \\
+			5{,}486 & MI   & Myocardial infarction \\
+			5{,}123 & STTC & ST/T change \\
+			4{,}907 & CD   & Conduction disturbance \\
+			2{,}655 & HYP  & Hypertrophy \\
+			\bottomrule
+		\end{tabular}
+		\caption{PTB-XL super-diagnostic class distribution.}
+		\label{tab:classes}
+	\end{table}
+	
+	The dataset additionally provides recommended patient-level stratified folds,
+	ensuring that there is no data leakage between the training, validation and
+	test sets.
+	
+	To investigate how different temporal modelling techniques handle the
+	sequential nature of ECG signals, four deep learning architectures have been
+	used: Long Short-Term Memory (LSTM), Gated Recurrent Unit (GRU), Temporal
+	Convolutional Network (TCN), and a lightweight Transformer. These
+	architectures will be compared against traditional machine learning baselines:
+	Random Forest, Support Vector Machine, and Logistic Regression, serving to
+	demonstrate the value of deep learning architectures for time-series tasks.
+	The remainder of this report critically compares these findings
+	(Section~\ref{sec:ml_vs_dl}), reflects on key design decisions and their
+	broader implications (Section~\ref{sec:design}), discusses the societal
+	implications of deployment (Section~\ref{sec:impact}), and explores emerging
+	trends that could enhance ECG classification in future work
+	(Section~\ref{sec:trends}).
+	% -----------------------------------------------------------------------
+	\section{Traditional Machine Learning versus Deep Learning}
+	\label{sec:ml_vs_dl}
+	% -----------------------------------------------------------------------
+	
+	The core difference between traditional machine learning and deep learning for
+	ECG classification lies in how the ECG recordings are represented to each
+	model. Traditional ML techniques use a set of engineered features, detailed in
+	Appendix~\ref{app:features}, to transform each waveform into a fixed-length
+	numerical representation before classification, reducing the original 12-lead
+	waveforms into a single vector of descriptive attributes.
+	
+	This contrasts with the deep learning models, which operate directly on the
+	multichannel waveform data, allowing them to learn both temporal and cross-lead
+	patterns automatically.
+	
+	The baseline and deep learning architectures used within this project are
+	additionally based on fundamentally different paradigms, which shape how each
+	model learns and interprets the waveform data.
+	
+	\begin{table}[htbp]
+		\centering
+		\small
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Model} & \textbf{AUROC} & \textbf{F1} \\
+			\midrule
+			\textbf{TCN}                 & \textbf{0.9277} & \textbf{0.7396} \\
+			GRU                          & 0.9231          & 0.7386          \\
+			LSTM                         & 0.9130          & 0.7047          \\
+			Transformer                  & 0.9041          & 0.6991          \\
+			\midrule
+			\textbf{Logistic Regression} & \textbf{0.8724} & \textbf{0.6485} \\
+			SVM (RBF)                    & 0.8693          & 0.6502          \\
+			Random Forest                & 0.8695          & 0.5852          \\
+			\bottomrule
+		\end{tabular}
+		\caption{Test set performance for all models. Best model AUROC performance per family shown in
+			bold.}
+		\label{tab:all_results}
+	\end{table}
+	
+	
+	The results above detail the base metrics achieved by each model. Overall, the
+	deep learning models achieved stronger performance than the traditional
+	baselines, with a mean AUROC of 0.917 versus 0.870 and a mean F1 of 0.720
+	versus 0.628.
+	
+	Interestingly, all three ML classifiers lie within 0.004 AUROC of one another
+	(0.8693--0.8724), despite being fundamentally different algorithms. This
+	convergence suggests that the hand-engineered feature set imposed a
+	representational ceiling that no choice of classifier could overcome, pointing
+	at the engineered features being incapable of capturing the dynamic
+	complexities that naturally arise in time-series data.
+	
+	The class imbalance, with NORM representing 44.5\% of records versus HYP at
+	12.4\%, particularly affected Random Forest, whose tree-building process
+	optimises for overall error reduction and therefore biases toward majority
+	classes during training \parencite{Random_Forests}. This is reflected in its F1 collapsing to 0.585, precision reached 0.785 but recall fell to 0.488.
+	
+	\begin{table}[htbp]
+		\centering
+		\small
+		\begin{tabular}{lccccc}
+			\toprule
+			\textbf{Model} & \textbf{CD} & \textbf{HYP} & \textbf{MI}
+			& \textbf{NORM} & \textbf{STTC} \\
+			\midrule
+			TCN & 0.923 & 0.904 & 0.928 & 0.948 & 0.936 \\
+			LR  & 0.865 & 0.876 & 0.841 & 0.892 & 0.888 \\
+			\midrule
+			\textit{Gap} & \textit{0.058} & \textit{0.028}
+			& \textit{0.087} & \textit{0.056} & \textit{0.048} \\
+			\bottomrule
+		\end{tabular}
+		\caption{Per-class AUROC for TCN and Logistic Regression.}
+		\label{tab:per_class_auroc}
+	\end{table}
+	
+	From the per-class evaluation of the best two-performing models, MI showed the
+	largest gap of 0.087 (Table~\ref{tab:per_class_auroc}), consistent with its
+	diagnostic signature relying on subtle temporal ST-elevation patterns that are
+	likely compressed or lost when reduced to statistical summary features
+	\parencite{Strodthoff2021}. HYP remained the hardest class across both paradigms, with the best DL result
+	of 0.904 (TCN) and the best ML result of 0.883 (Random Forest); full per-class
+	results are shown in Appendix~\ref{app:per_class}.
+	This may be partly attributed to its under-representation in the dataset at
+	12.4\% of records, but also reflects the inherent diagnostic difficulty of
+	hypertrophy, where voltage-based criteria are known to exhibit low sensitivity
+	in practice \parencite{Pewsner2007}. That both paradigms struggle equally
+	suggests this is a property of the classification problem itself rather than a
+	limitation of either approach.
+	
+	These findings support the use of deep learning techniques for this
+	classification task, owing to their ability to capture subtle temporal and
+	inter-lead dependencies within the data automatically, removing the need for
+	feature engineering while achieving meaningfully higher classification accuracy
+	across all five diagnostic classes.
+	
+
+	% -----------------------------------------------------------------------
+	\section{Design Decisions and Limitations}
+	\label{sec:design}
+	% -----------------------------------------------------------------------
+	\begin{figure*}[t!]
+		\centering
+		\includegraphics[width=0.92\textwidth]{figures/TCN Architecture.png}
+		\caption{TCN architecture: four dilated residual blocks expand the receptive field across $d=1,2,4,8$.}
+		\label{fig:tcn_architecture}
+	\end{figure*}
+
+\subsection{Architecture Selection}
+	
+	\begin{table}[htbp]
+		\centering
+		\small
+		\begin{tabular}{lcrr}
+			\toprule
+			\textbf{Model} & \textbf{Type} & \textbf{Params}
+			& \textbf{Inference (ms)} \\
+			\midrule
+			LSTM          & DL & 557{,}573 & 10.3 \\
+			GRU           & DL & 422{,}405 &  6.2 \\
+			TCN           & DL & 208{,}773 &  2.8 \\
+			Transformer   & DL &  72{,}837 &  2.2 \\
+			\midrule
+			LR            & ML & --        &   0.4 \\
+			SVM           & ML & --        & 583.1 \\
+			Random Forest & ML & --        & 122.9 \\
+			\bottomrule
+		\end{tabular}
+		\caption{Model complexity and inference time.}
+		\label{tab:model_complexity}
+	\end{table}
+	
+	The deep learning architectures used in this project were chosen to explore
+	how different temporal modelling strategies handle raw ECG waveform data. Each
+	architecture receives the same input representation of a 12-lead ECG recording
+	encoded as a multichannel time-series matrix of 1{,}000 samples at 100\,Hz.
+	This ensures that performance is representative of each architecture's ability
+	to capture temporal dynamics and cross-lead relationships, independent of
+	differences in feature preparation. By using the waveform directly, the models
+	are able to learn the diagnostically relevant signals needed for accurate
+	classification, without inter-lead dependencies being explicitly engineered as
+	they were for the traditional ML approaches.
+	
+	\subsubsection{LSTMs and GRUs}
+	
+	LSTMs and GRUs \parencite{Hochreiter1997LSTM,Cho2014GRU} were included to assess whether gated recurrent modelling could
+	accurately gather diagnostic evidence over the full ECG sequence. Although many
+	diagnostically relevant ECG features are localised within individual beats
+	\parencite{Strodthoff2021}, clinically meaningful patterns often persist across
+	multiple cycles of the cardiac rhythm rather than as isolated events. Gated
+	recurrent architectures are therefore useful as they can selectively retain
+	relevant waveform information over time while suppressing less informative
+	signal variation. The LSTM uses separate input, forget and output gates to
+	provide a more dynamic memory mechanism; in contrast, GRUs use a simpler
+	update structure that is computationally lighter, yet achieved stronger
+	performance in this project despite approximately 25\% fewer parameters,
+	suggesting that the additional complexity of the LSTM was not necessary for
+	this classification task. Both models were additionally configured
+	bidirectionally, allowing their hidden state representations to use information
+	from both earlier and later parts of the ECG sequence. This was chosen as the
+	PTB-XL recordings are fixed offline waveform segments, meaning the models can
+	use the full temporal context rather than being constrained to causal
+	predictions.
+	
+	\subsubsection{Transformers}
+	
+	Transformers were additionally explored as an alternative to the stronger
+	temporal inductive bias of recurrent and convolutional architectures, and to
+	test whether attention-based sequence modelling could offer any advantage.
+	Unlike RNNs and TCNs, Transformers contain no sequential bias, with
+	self-attention treating the ECG as a set of time-step tokens positionally
+	encoded to indicate order. This makes the architecture highly flexible, but
+	also more dependent on the available data to learn meaningful patterns within
+	the temporal structure from scratch. Consequently, the lightweight Transformer
+	achieves the weakest deep learning performance, suggesting that the dataset size of 21{,}417 labelled records is
+	insufficient for attention-based modelling to learn robust ECG representations
+	without pre-training \parencite{McKeen2025}.
+	
+	% -----------------------------------------------------------------------
+	% Full-width TCN architecture figure (figure* spans both columns)
+	% -----------------------------------------------------------------------
+
+	\subsubsection{TCN}
+	
+	Temporal Convolutional Networks follow the same broad convolution principles
+	as CNNs, but are designed specifically for sequential data \parencite{TCNs}.
+	The TCN was used to explore whether dilated causal convolutions could model ECG
+	waveforms more efficiently than recurrent architectures. Dilation expands the
+	receptive field without requiring additional layers, allowing later
+	convolutional blocks to view a wider temporal context while preserving
+	fine-grained local waveform morphology. At each timestep the convolution uses
+	only the current and previous ECG samples, in contrast to the BiLSTM and
+	BiGRU, where the hidden state incorporates both preceding and following context.
+	For the implemented architecture the receptive field is:
+	
+	\begin{align}
+		\text{RF} &= 1 + \sum_{b=1}^{4} 2 \times (k - 1) \times d_b \notag \\
+		&= 1 + 2 \times (7 - 1) \times (1 + 2 + 4 + 8) \notag \\
+		&= 181 \text{ samples}
+	\end{align}
+	
+	Since the recordings are sampled at 100\,Hz, this corresponds to approximately
+	1.81\,s of temporal context, allowing the TCN to model both short-range
+	dependencies such as QRS shape and amplitude changes and longer patterns across
+	multiple cardiac cycles, analogous to the bidirectional recurrent architectures.
+	The strength of this design is reflected in the results: the TCN achieves the
+	highest AUROC across all models while using fewer parameters (208{,}773) than
+	its recurrent alternatives.
+		
+	\subsection{Training Methodology}
+	
+	MACRO AUROC and macro F1 have been chosen as primary metrics within this paper to evaluate architectural performance. Macro averaging weights each class equally, preventing dominant classes from masking minority class behaviour. 
+	
+	Several training parameters were shared globally across the deep learning
+	models to ensure fair comparison of architectural trade-offs. The TCN, LSTM,
+	GRU and Transformer models were trained on the same dataset splits, input
+	representations and evaluation metrics, meaning that performance differences
+	arise primarily from architectural design rather than preprocessing or
+	experimental setup. Further model-specific details can be found in Appendix~\ref{app:hyperparams}.
+	
+	Binary cross-entropy with logits was chosen as the primary loss function
+	because the PTB-XL classification task is multi-label: a single ECG recording
+	may contain more than one diagnostic superclass. This makes binary
+	cross-entropy more appropriate than softmax cross-entropy, as each class is
+	treated as an independent prediction target rather than as part of a mutually
+	exclusive category. The logits formulation combines the sigmoid activation with
+	the binary cross-entropy calculation in a numerically stable way, reducing the
+	risk of unstable gradients when predicted probabilities approach 0 or 1.
+	
+	Class weighting was additionally applied within the loss function to account
+	for the class imbalance shown in Table~\ref{tab:classes}. Inverse-frequency
+	weighting was preferred over oversampling approaches such as SMOTE because ECG
+	signals are structured time-series waveforms and interpolation between
+	recordings could produce physiologically unrealistic variations. This is particularly important for features such as
+	QRS width, ST-segment shape and lead-specific amplitude relationships, where
+	synthetic interpolation may distort clinically meaningful patterns. SMOTE is
+	also problematic in the multi-label setting, as interpolations between
+	recordings with different diagnostic labels can create label-ambiguous synthetic
+	samples \parencite{Chawla2002}. Cost-sensitive learning therefore allowed imbalance to be addressed
+	during optimisation without artificially altering the ECG distribution, which
+	is more appropriate for clinically grounded deep learning models
+	\parencite{Zubair2022}.
+	
+	Light augmentation was used to improve generalisation. Gaussian noise, random amplitude scaling and small temporal shifts were introduced into the waveforms to model measurement noise, instrument variation and gain variance patient to patient \parencite{Jha2025}.
+	
+	Early stopping was used to reduce overfitting by monitoring validation AUROC
+	rather than validation loss. The training curves showed that validation loss
+	continued to decrease even after validation AUROC had plateaued, indicating
+	that further optimisation was no longer improving classification performance.
+	AUROC was therefore selected as the stopping criterion because it is
+	threshold-independent and more appropriate for imbalanced multi-label
+	evaluation than raw loss alone \parencite{Strodthoff2021}.
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{figures/AUROC Curve.png}
+		\caption{AUROC vs.\ epoch across deep learning models.}
+		\label{fig:auroc_curve}
+	\end{figure}
+	
+	\subsection{Limitations}
+	Several limitations apply to the use of the PTB-XL dataset. PTB-XL comes from a single clinical source, meaning generalisation across populations is unverified. Classification thresholds have been fixed at 0.5 for cross-architecture comparisons rather than threshold-tuned models commonly deployed in medical practise \parencite{Strodthoff2021}. The dataset of 21{,}417 additionally falls below the scale at which transformer-based architectures typically converge without pre-training \parencite{McKeen2025}.Furthermore no interpretability evaluation was conducted, leaving model decisions unauditable for clinical review 
+	
+	\section{Social Implications}
+	\label{sec:impact}
+	
+	The value of automated ECG classification primarily lies with its potential to improve access to diagnostic support in limited resource settings. In healthcare environments where specialist domain knowledge may be scarce, deep learning can provide an additional screening layer allowing automated flagging of abnormal ECGs for review. This is especially relevant as the 12-lead ECG is one of the most widely used, low-cost tests for heart conditions, with automation allowing earlier prioritisation of high-risk patients. 
+	
+	However, the system should be framed as a clinical support tool rather than a replacement. The model does not provide a comprehensive diagnosis, and therefore should not be treated as an autonomous decision-maker, but deployed within a wider Human-In-The-Loop (HITL) Infrastructure. It should support decision makers through prioritising cases and reducing workload especially in the medical context where misuse of this system could come at the cost of death.
+	
+	This point is made especially clear when we consider the HYP superclass, as due to the imbalance within the dataset these cases could potentially be missed and lead to end-stage heart failure \parencite{Sayin2022}. 
+	
+	The tensions between AUROC and Recall optimisation must also be addressed. AUROC has been used through development as a means to measure threshold-independent ranking performance between the architectures in Section~\ref{sec:design}. However a strong AUROC does not guarantee that the model will achieve sufficient recall for clinically important minority classes when using a fixed decision threshold (set to 0.5 for this work). In deployment this becomes a serious concern where recall represents the percentage of cases that cannot be missed by the model and where the cost of a false negative (HYP develops and leads to sudden cardiac death) substantially outweighs the cost of a false positive (Patient is recommended for further screening). AUROC is therefore appropriate for a comparative architectural study, but threshold tuning would be required for real-world deployment.
+	
+	Therefore, the model should be understood as a promising triage-support system rather than a clinically deployable diagnostic tool in its current form. Its societal benefit depends not only on high overall performance, but on safe threshold selection, strong minority-class recall, and integration into a supervised clinical workflow.
+	
+	
+	\section{Future Trends}
+	\label{sec:trends}
+	\subsection{ECG Foundation Models}
+	Promising developments in ECG classification have come with the development of ECG foundation models. McKeen et al.’s ECG-FM demonstrates the value of large-scale self-supervised pre-training, using over 1.5 million 12-lead ECGs and a hybrid masked reconstruction with contrastive learning objectives, allowing for the model to learn general cardiac representations before task-specific fine-tuning, reducing the need for labelled data \parencite{McKeen2025}. This helps understand the weaker Transformer performance shown in Section~\ref{sec:design}, confirming the lack of pre-training leads to poor performance not the architecture itself. This is further supported by Zhang et al.’s ECGFM which again has been pre-trained on over one-million clinical ECGs and achieves a recall of 0.9335, precision of 0.9571 and F1-score of 0.9451 during a one-month clinical test across 7,951 ECG recordings \parencite{Zhang2025ECGFM}. However it is important to note that even foundation models show suboptimal PTB-XL performance without post-training strategies with Transformer-FM achieving only an AUROC of 0.898 on the 71-class diagnostic tasks. This shows that foundational models do not automatically outperform well-designed task specific architectures without fine-tuning \parencite{Zhou2026}.
+	
+	
+	\subsection{Federated Learning}
+	Federated learning additionally offers a different method to the local model development used within this project by allowing collaborative model training without requiring raw patient data to be centrally stored. This is particularly relevant in the clinical ECG classification tasks, where patient data is often sensitive and distributed between hospitals and other care centres. Weimann et al. show that ECG models trained through federated learning can benefit from shared model updates, producing a more robust global model that can then be fine-tuned to each local clinical setting \parencite{Weimann2024FederatedLearning}. This directly addresses a limitation within this project as the PTB-XL dataset used comes from a single clinical source, which may lead to the models developed not being able to generalise across different populations or different ECG measurement devices. Federated training across multiple institutions could reduce this single-centre bias by increasing the diversity of training data allowing for the models to learn more generalised ECG representations whilst preserving data privacy. 
+	
+	\subsection{Explainable AI}
+	Explainable AI (XAI) is increasingly important for deployed medical models as it provides insight into the black-box nature of AI systems, supporting clinicians' decision-making and human-in-the-loop workflows \parencite{Cina2025ExplainableAIHealthcare}. Methods such as LIME, Grad-CAM, SHAP and gradient saliency heat-maps can highlight regions of the ECG waveform that contribute to a classification decision \parencite{Wagner2024ExplainingDeepLearningECG}. These developments are directly related to this project as the convolutional feature representation of the TCN model cannot be directly interpreted from the model's outputs alone. If applied to the TCN, XAI methods could allow for clinicians to verify prediction decisions ensuring auditability and preserving human judgment for ambiguous cases. \textcite{Wagner2024ExplainingDeepLearningECG} have shown this direct relevance applying attribution maps to classification decisions on the PTB-XL dataset, and how they align with cardiologist decision rules. These methods would also prove particularly valuable for investigating weaker performance on rarer cases such as HYP, as attribution maps could help determine whether missed hypertrophy cases are caused by insufficient attention to voltage-related features or are simply the effect of class imbalance.  
+
+	
+	\section{Conclusion}
+	\label{sec:conclusion}
+	
+	This project compared traditional machine learning and deep learning architectures for the task of multi-label classification on the ECG PTB-XL dataset. The traditional classifiers showed a clear performance ceiling, all falling within approximately 0.004 AUROC, suggesting that the engineered feature set limited performance. However, the deep learning models substantially outperform these baselines, with deep learning achieving a mean AUROC of 0.9170 and F1-score of 0.7205, compared to the average of ML 0.8704 and 0.6280. The strongest model was the TCN, achieving an AUROC of 0.9277 and F1-Score of 0.7396, suggesting that the dilated temporal convolutions are particularly well suited to ECG classification due to the receptive field being tuned to 1.81 seconds to reflect the cardiac-cycles within the dataset and using fewer parameters than the recurrent models. The Transformer additionally underperformed despite its strong theoretical capacity again suggesting that Transformer-based ECG models may require large-scale pre-training to achieve the impressive numbers found across modern ECG classification papers \parencite{Strodthoff2021}. Future work should therefore explore ECG foundation model fine-tuning and federated learning with explainable AI methods to both improve generalisability and clinical decision making.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{figures/final_evaluation_dashboard_2x2.png}
+		\caption{Final evaluation summary comparing macro AUROC, macro F1 and per-class performance across all traditional machine learning and deep learning models.}
+		\label{fig:final_dashboard}
+	\end{figure}
+	
+	\clearpage
+	\printbibliography
+	
+	\clearpage
+	\onecolumn
+	\raggedbottom
+	\appendix
+	\input{Appendix.tex}
+	
+	\end{document}
