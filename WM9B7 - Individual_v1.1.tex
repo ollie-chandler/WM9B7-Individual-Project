@@ -1,0 +1,153 @@
+\documentclass[twocolumn]{article}
+
+% -----------------------------------------------------------------------
+% Page geometry
+% -----------------------------------------------------------------------
+\usepackage[a4paper, margin=1.4cm, columnsep=16pt]{geometry}
+
+% -----------------------------------------------------------------------
+% Core typography
+% -----------------------------------------------------------------------
+\usepackage{microtype}          % improved justification & hyphenation
+\usepackage{parskip}            % paragraph spacing instead of indent
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% -----------------------------------------------------------------------
+% Figures, tables, maths
+% -----------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{stfloats}
+\usepackage{cuted}
+\usepackage{caption}
+\usepackage{longtable}
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\usepackage{balance}            % equalise final-page columns
+
+% -----------------------------------------------------------------------
+% Colours & hyperlinks  (load hyperref last, before biblatex)
+% -----------------------------------------------------------------------
+\usepackage{xcolor}
+\usepackage[
+colorlinks = true,
+linkcolor  = black,
+citecolor  = black,
+urlcolor   = black
+]{hyperref}
+
+% -----------------------------------------------------------------------
+% Bibliography
+% -----------------------------------------------------------------------
+\usepackage[backend=biber, style=authoryear]{biblatex}
+\addbibresource{references.bib}
+
+% -----------------------------------------------------------------------
+% Float spacing
+% -----------------------------------------------------------------------
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 4pt}
+
+
+% -----------------------------------------------------------------------
+% Document metadata
+% -----------------------------------------------------------------------
+
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		\vspace*{\fill}
+		
+		{\LARGE\bfseries Deep Learning for Multi-Label ECG Classification on PTB-XL\par}
+		\vspace{0.5cm}
+		
+		{\large WM9B7 -- Individual Assignment\par}
+		\vspace{2cm}
+		
+		{\large Oliver Chandler -- 5698218\par}
+		\vspace{0.5cm}
+		
+		{\large April 2026\par}
+		
+		\vspace*{\fill}
+	\end{titlepage}
+	
+	\twocolumn
+	
+	\section{Introduction}
+	Cardiovascular disease remains one of the leading causes of premature death worldwide, with an estimated 19.8 million deaths in 2022 \parencite{who_cvd}. The 12-lead electrocardiogram (ECG) is one of the most widely used 
+	diagnostic tools in cardiology \parencite{ECG}, but accurate 
+	interpretation requires both objective measurement and subjective 
+	clinical judgment, as cardiac abnormalities often manifest as subtle 
+	changes in waveform morphology and inter-lead relationships. This 
+	complexity leads to significant interobserver variability 
+	even among experienced cardiologists \parencite{Schlapfer2017ComputerInterpretedECG}.
+	
+	These challenges have subsequently motivated research into the automation 
+	of ECG classification, with early deep learning approaches demonstrating 
+	cardiologist-level accuracy \parencite{Hannun2019Arrhythmia} with more recent foundation models continuing to advance the field \parencite{Zhou2026}. This paper therefore presents a systematic 
+	comparison of traditional machine learning and deep learning techniques 
+	for multi-label classification using the PTB-XL dataset \parencite{dataset}, 
+	a widely used ECG classification benchmark \parencite{Strodthoff2021}, 
+	with the aim of evaluating how different temporal modelling strategies 
+	handle the sequential and multi-label nature of clinical ECG data.
+	
+	PTB-XL \parencite{dataset} is a large-scale publicly available 
+	collection of 21{,}837 12-lead ECG recordings, originally recorded 
+	using Schiller AG devices between October 1989 and June 1996. The 
+	recordings were subsequently structured by the 
+	Physikalisch-Technische Bundesanstalt (PTB) and annotated using 
+	standardised SCP-ECG statements, with initial diagnostic labels 
+	produced either by cardiologist interpretation or ECG-device 
+	output and for a large portion of the data independently validated by a second cardiologist 
+	\parencite{dataset}. As shown in Figure~\ref{fig:example_12_lead_ecg}, 
+	each recording can be understood as a multichannel time-series 
+	waveform, with each of the twelve leads capturing a distinct spatial 
+	projection of cardiac electrical activity. Of the 21{,}837 records, 
+	21{,}417 carry at least one of five diagnostic superclasses, 
+	summarised in Table~\ref{tab:classes}. It is worth additionally 
+	noting that these classes represent a reduced-scope task relative 
+	to the full 71-class diagnostic label set, and that the dataset 
+	originates from a single clinical centre, placing inherent limits 
+	on the generalisability of models trained solely on this data.
+	
+	The comparison includes four deep learning architectures: Long Short-Term Memory (LSTM), 
+	Gated Recurrent Unit (GRU), Temporal Convolutional Network (TCN), 
+	and a lightweight Transformer, alongside three traditional machine 
+	learning baselines: Random Forest (RF), Support Vector Machine (SVM), and 
+	Logistic Regression (LR).
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=\linewidth]{figures/example_12_lead_ecg_square_multicolour.png}
+		\caption{Example 12-lead ECG recording from the PTB-XL dataset.}
+		\label{fig:example_12_lead_ecg}
+	\end{figure}
+	
+	\begin{table}[htbp]
+		\centering
+		\small
+		\begin{tabular}{r l l}
+			\toprule
+			\textbf{Records} & \textbf{Superclass} & \textbf{Description} \\
+			\midrule
+			9{,}528 & NORM & Normal ECG \\
+			5{,}486 & MI   & Myocardial infarction \\
+			5{,}123 & STTC & ST/T change \\
+			4{,}907 & CD   & Conduction disturbance \\
+			2{,}655 & HYP  & Hypertrophy \\
+			\bottomrule
+		\end{tabular}
+		\caption{PTB-XL super-diagnostic class distribution.}
+		\label{tab:classes}
+	\end{table}
+	
+\end{document}
+	

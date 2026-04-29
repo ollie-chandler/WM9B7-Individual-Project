@@ -75,20 +75,9 @@ urlcolor   = black
 	death worldwide, accounting for an estimated 19.8 million deaths in 2022
 	\parencite{who_cvd}. The 12-lead electrocardiogram (ECG) is one of the most
 	widely used diagnostic tools in cardiology \parencite{ECG}, but interpretation
-	of these recordings requires specialist domain knowledge. This paper explores
-	the use of deep learning for ECG classification, with the aim of reducing
-	diagnostic times and increasing scalability to serve the wider healthcare
-	industry where resources may be limited.
+	of these recordings requires specialist domain knowledge. 
 	
-	This project aims to explore the use of applied deep learning techniques
-	for the multi-label classification of ECG recordings using the PTB-XL
-	dataset \parencite{dataset}, a large-scale publicly available annotated
-	collection of 21{,}837 12-lead ECG records, of which 21{,}417 contain one of the five diagnostic superclasses. Each record is mapped to one or
-	more of five super-diagnostic classes, shown in Table~\ref{tab:classes}.
-	
-	Figure~\ref{fig:example_12_lead_ecg} shows an example 12-lead ECG recording
-	from the dataset, highlighting the multichannel time-series structure used as
-	input to the deep learning models.
+	The motivation for this project is therefore to explore how deep learning and traditional machine learning techniques can support clinicians in the automated classification of ECG recordings. Specifically, this project addresses multi-label classification using the PTB-XL dataset, a large-scale publicly available collection of 21,837 12-lead ECG recordings, with 21{,}417 containing at least one diagnostic superclass as shown in ~\ref{tab:classes}. 
 	
 	\begin{figure}[htbp]
 		\centering
@@ -114,6 +103,10 @@ urlcolor   = black
 		\caption{PTB-XL super-diagnostic class distribution.}
 		\label{tab:classes}
 	\end{table}
+	
+	Figure~\ref{fig:example_12_lead_ecg} shows an example 12-lead ECG recording
+	from the dataset, highlighting the multichannel time-series structure used as
+	input to the deep learning models.
 	
 	The dataset additionally provides recommended patient-level stratified folds,
 	ensuring that there is no data leakage between the training, validation and

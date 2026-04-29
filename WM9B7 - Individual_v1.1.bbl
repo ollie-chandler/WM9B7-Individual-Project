@@ -1,0 +1,383 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{Hannun2019Arrhythmia}{article}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=7f86bf3854a4890041c71b1ca724782d}{%
+           family={Hannun},
+           familyi={H\bibinitperiod},
+           given={Awni\bibnamedelima Y.},
+           giveni={A\bibinitperiod\bibinitdelim Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d928987fcfcc448e0b101168ce910c67}{%
+           family={Rajpurkar},
+           familyi={R\bibinitperiod},
+           given={Pranav},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=99ae5acc41a96bf6e4499bbbb108375c}{%
+           family={Haghpanahi},
+           familyi={H\bibinitperiod},
+           given={Masoumeh},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1fcff024f98b1c21ba98f5f569fe9262}{%
+           family={Tison},
+           familyi={T\bibinitperiod},
+           given={Geoffrey\bibnamedelima H.},
+           giveni={G\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3324b8e14540fd6a0c2c454d2ebde5f3}{%
+           family={Bourn},
+           familyi={B\bibinitperiod},
+           given={Codie},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=15016f25f147214ee12b3ee817b8826b}{%
+           family={Turakhia},
+           familyi={T\bibinitperiod},
+           given={Mintu\bibnamedelima P.},
+           giveni={M\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=49e889356ff39df159461bc2895c7e16}{%
+           family={Ng},
+           familyi={N\bibinitperiod},
+           given={Andrew\bibnamedelima Y.},
+           giveni={A\bibinitperiod\bibinitdelim Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{400814dbcf26126cd8c65a36f4c8c6db}
+      \strng{fullhash}{a4caa6818fa0ff04f533b725eb6b0cae}
+      \strng{bibnamehash}{400814dbcf26126cd8c65a36f4c8c6db}
+      \strng{authorbibnamehash}{400814dbcf26126cd8c65a36f4c8c6db}
+      \strng{authornamehash}{400814dbcf26126cd8c65a36f4c8c6db}
+      \strng{authorfullhash}{a4caa6818fa0ff04f533b725eb6b0cae}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature Medicine}
+      \field{note}{PMID: 30617320; PMCID: PMC6784839. Erratum published in Nature Medicine, 25(3), 530. DOI: 10.1038/s41591-019-0359-9}
+      \field{number}{1}
+      \field{title}{Cardiologist-Level Arrhythmia Detection and Classification in Ambulatory Electrocardiograms Using a Deep Neural Network}
+      \field{volume}{25}
+      \field{year}{2019}
+      \field{pages}{65\bibrangedash 69}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1038/s41591-018-0268-3
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1038/s41591-018-0268-3
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1038/s41591-018-0268-3
+      \endverb
+    \endentry
+    \entry{ECG}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=a7ad41ce4a1a17d93ff2879d9d046518}{%
+           family={Kligfield},
+           familyi={K\bibinitperiod},
+           given={Paul},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=34b8f61e6c6898625db603cfee01d8b3}{%
+           family={Gettes},
+           familyi={G\bibinitperiod},
+           given={Leonard\bibnamedelima S.},
+           giveni={L\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fe8a5a4c52526701df4f8986dfff3bd7}{%
+           family={Bailey},
+           familyi={B\bibinitperiod},
+           given={James\bibnamedelima J.},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6a3acc733fd071301c22dff6ab8d618f}{%
+           family={Childers},
+           familyi={C\bibinitperiod},
+           given={Rory},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{93be278196f465d8096f4d4220a393c6}
+      \strng{fullhash}{503fe2a83c225b48a057c895ff7835d6}
+      \strng{bibnamehash}{93be278196f465d8096f4d4220a393c6}
+      \strng{authorbibnamehash}{93be278196f465d8096f4d4220a393c6}
+      \strng{authornamehash}{93be278196f465d8096f4d4220a393c6}
+      \strng{authorfullhash}{503fe2a83c225b48a057c895ff7835d6}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Circulation}
+      \field{number}{10}
+      \field{title}{Recommendations for the Standardization and Interpretation of the Electrocardiogram: Part I: The Electrocardiogram and Its Technology: A Scientific Statement From the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society}
+      \field{volume}{115}
+      \field{year}{2007}
+      \field{pages}{1306\bibrangedash 1324}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1161/CIRCULATIONAHA.106.180200
+      \endverb
+    \endentry
+    \entry{Schlapfer2017ComputerInterpretedECG}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=46f4e17db8482fba0efcb767b64de288}{%
+           family={Schläpfer},
+           familyi={S\bibinitperiod},
+           given={Jürg},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8ab3946a684c5876317389456b83055c}{%
+           family={Wellens},
+           familyi={W\bibinitperiod},
+           given={Hein\bibnamedelimb J.\bibnamedelimi J.},
+           giveni={H\bibinitperiod\bibinitdelim J\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{948075c7757c26de73d750388dc59f5e}
+      \strng{fullhash}{948075c7757c26de73d750388dc59f5e}
+      \strng{bibnamehash}{948075c7757c26de73d750388dc59f5e}
+      \strng{authorbibnamehash}{948075c7757c26de73d750388dc59f5e}
+      \strng{authornamehash}{948075c7757c26de73d750388dc59f5e}
+      \strng{authorfullhash}{948075c7757c26de73d750388dc59f5e}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the American College of Cardiology}
+      \field{note}{PMID: 28838369}
+      \field{number}{9}
+      \field{title}{Computer-Interpreted Electrocardiograms: Benefits and Limitations}
+      \field{volume}{70}
+      \field{year}{2017}
+      \field{pages}{1183\bibrangedash 1192}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1016/j.jacc.2017.07.723
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1016/j.jacc.2017.07.723
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1016/j.jacc.2017.07.723
+      \endverb
+    \endentry
+    \entry{Strodthoff2021}{article}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=86e8654d73aa7e40baa360ab51edaba7}{%
+           family={Strodthoff},
+           familyi={S\bibinitperiod},
+           given={Nils},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2b4d1481056664d032d804bbca79e198}{%
+           family={Wagner},
+           familyi={W\bibinitperiod},
+           given={Patrick},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1fb5adf3ab59a7a8538e387ad47591c2}{%
+           family={Schaeffter},
+           familyi={S\bibinitperiod},
+           given={Tobias},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7f49b6382ab4ca917a2aa2249f875f79}{%
+           family={Samek},
+           familyi={S\bibinitperiod},
+           given={Wojciech},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f78caf540f68d373e94537f3a077c5f1}
+      \strng{fullhash}{2f69496d0ba3afeb318dc8402291aa62}
+      \strng{bibnamehash}{f78caf540f68d373e94537f3a077c5f1}
+      \strng{authorbibnamehash}{f78caf540f68d373e94537f3a077c5f1}
+      \strng{authornamehash}{f78caf540f68d373e94537f3a077c5f1}
+      \strng{authorfullhash}{2f69496d0ba3afeb318dc8402291aa62}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Journal of Biomedical and Health Informatics}
+      \field{month}{5}
+      \field{number}{5}
+      \field{title}{Deep Learning for ECG Analysis: Benchmarks and Insights from {PTB-XL}}
+      \field{volume}{25}
+      \field{year}{2021}
+      \field{pages}{1519\bibrangedash 1528}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/JBHI.2020.3022989
+      \endverb
+    \endentry
+    \entry{dataset}{article}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=2b4d1481056664d032d804bbca79e198}{%
+           family={Wagner},
+           familyi={W\bibinitperiod},
+           given={Patrick},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=86e8654d73aa7e40baa360ab51edaba7}{%
+           family={Strodthoff},
+           familyi={S\bibinitperiod},
+           given={Nils},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d4cc7f6fa610f2864fa426994bd43437}{%
+           family={Bousseljot},
+           familyi={B\bibinitperiod},
+           given={Ralf-Dieter},
+           giveni={R\bibinithyphendelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7f49b6382ab4ca917a2aa2249f875f79}{%
+           family={Samek},
+           familyi={S\bibinitperiod},
+           given={Wojciech},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1fb5adf3ab59a7a8538e387ad47591c2}{%
+           family={Schaeffter},
+           familyi={S\bibinitperiod},
+           given={Tobias},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e849f58d862402ae2c37e0a4e3329cd4}
+      \strng{fullhash}{c5931e7341676ca853ed686a5d8d7f9f}
+      \strng{bibnamehash}{e849f58d862402ae2c37e0a4e3329cd4}
+      \strng{authorbibnamehash}{e849f58d862402ae2c37e0a4e3329cd4}
+      \strng{authornamehash}{e849f58d862402ae2c37e0a4e3329cd4}
+      \strng{authorfullhash}{c5931e7341676ca853ed686a5d8d7f9f}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{PhysioNet}
+      \field{month}{4}
+      \field{note}{Version 1.0.1. Downloaded through a Kaggle mirror available at: https://www.kaggle.com/datasets/khyeh0719/ptb-xl-dataset}
+      \field{title}{PTB-XL, a large publicly available electrocardiography dataset}
+      \field{year}{2020}
+      \verb{doi}
+      \verb 10.13026/x4td-x982
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.13026/x4td-x982
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.13026/x4td-x982
+      \endverb
+    \endentry
+    \entry{who_cvd}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=531217507bec092b6ec36c0f78f46736}{%
+           family={{World Health Organization}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{531217507bec092b6ec36c0f78f46736}
+      \strng{fullhash}{531217507bec092b6ec36c0f78f46736}
+      \strng{bibnamehash}{531217507bec092b6ec36c0f78f46736}
+      \strng{authorbibnamehash}{531217507bec092b6ec36c0f78f46736}
+      \strng{authornamehash}{531217507bec092b6ec36c0f78f46736}
+      \strng{authorfullhash}{531217507bec092b6ec36c0f78f46736}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{7}
+      \field{title}{Cardiovascular diseases (CVDs)}
+      \field{urlday}{7}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)
+      \endverb
+      \verb{url}
+      \verb https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)
+      \endverb
+    \endentry
+    \entry{Zhou2026}{misc}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=8190cc4b5472941aec6dd8d65719474b}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Ya},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f1046d5d733461bf64c0366ddf71a664}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Yujie},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=12c6e1c2692d3d8e977f1d7fdc2d9374}{%
+           family={Fan},
+           familyi={F\bibinitperiod},
+           given={Xiaohan},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=16e27adac1b31563e17c86920f0c910e}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4f34d3a7c300510468e42350226353bf}
+      \strng{fullhash}{5559e0e9bd5a5fbd319eabaa8297eab7}
+      \strng{bibnamehash}{4f34d3a7c300510468e42350226353bf}
+      \strng{authorbibnamehash}{4f34d3a7c300510468e42350226353bf}
+      \strng{authornamehash}{4f34d3a7c300510468e42350226353bf}
+      \strng{authorfullhash}{5559e0e9bd5a5fbd319eabaa8297eab7}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{arXiv preprint arXiv:2509.12991v2}
+      \field{title}{Bridging Performance Gaps for {ECG} Foundation Models: A Post-Training Strategy}
+      \field{year}{2026}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
